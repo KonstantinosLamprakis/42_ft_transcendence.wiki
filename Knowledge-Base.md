@@ -1,6 +1,6 @@
 ## Project structure
 
-    pong-tournament/
+    pong-tournament-root/
     ├── backend/
     │   ├── auth-service/            # Auth microservice (Google OAuth + JWT + 2FA)
     │   ├── game-service/            # Game engine microservice (Pong logic, scoring)
