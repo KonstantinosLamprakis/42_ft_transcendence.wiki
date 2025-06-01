@@ -1,5 +1,28 @@
+## Project structure
 
-## commands
+    pong-tournament/
+    ├── backend/
+    │   ├── auth-service/            # Auth microservice (Google OAuth + JWT + 2FA)
+    │   ├── game-service/            # Game engine microservice (Pong logic, scoring)
+    │   ├── chat-service/            # Real-time chat microservice (WebSocket support)
+    │   ├── api-gateway/             # API gateway aggregating microservices, SSR renderer
+    │   ├── monitoring/              # Prometheus config + Grafana dashboards
+    │   ├── logging/                 # ELK stack config (Docker + pipelines)
+    │   └── common/                  # Shared code (utils, types, DB schema)
+    │
+    ├── frontend/
+    │   ├── public/                  # Static assets (icons, fonts)
+    │   ├── src/
+    │   │   ├── index.ts             # Main TS entrypoint
+    │   │   ├── app.ts               # SPA bootstrap + routing
+    │   │   ├── components/          # UI components (vanilla TS)
+    │   │   └── styles/              # Tailwind CSS config and styles
+    │   └── tailwind.config.js
+    │
+    ├── docker-compose.yml           # Orchestrate all microservices + ELK + Prometheus + Grafana
+    └── README.md
+
+## Commands
 * npm install: 
     * installs node dependencies from package.json
     * npm install <package-name>: this will also update your package.json with this spesific package
