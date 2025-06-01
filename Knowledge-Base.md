@@ -75,7 +75,7 @@
     * CORS relaxes this restriction in a controlled way, allowing servers to specify who can access their resources
 
 ## Docker:
-  * Docker deamon(also called docker engine): Is the core of docker, responsible to deal and deploy with all containers. Docker desktop is a wrapper for it, to also get GUI.
+  * Docker deamon (also called docker engine): Is the core of docker, responsible to deal and deploy with all containers. Docker desktop is just a wrapper for it which offers also other things like GUI, cli client etc. The important thing is docker desktop(and alternatives e.g. colima) is runs docker engine out of the box, inside VM which is mandatory for MAC OS and Windows but not for linux.
   * Docker CLI: a CLI client to access and handle the docker deamon
   * Docker containers: the actual containers you want to deploy. Could be deployed on other software alternatives rather than docker engine. 
 
