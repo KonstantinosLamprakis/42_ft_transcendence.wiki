@@ -73,3 +73,16 @@
     * browsers enforce a Same-Origin Policy to protect users — meaning scripts on a web page can only make requests to the same domain, protocol, and port the page was loaded from
     * without CORS, a web page from https://example.com can’t normally request data from https://api.example2.com
     * CORS relaxes this restriction in a controlled way, allowing servers to specify who can access their resources
+
+## Docker:
+  * Docker deamon(also called docker engine): Is the core of docker, responsible to deal and deploy with all containers. Docker desktop is a wrapper for it, to also get GUI.
+  * Docker CLI: a CLI client to access and handle the docker deamon
+  * Docker containers: the actual containers you want to deploy. Could be deployed on other software alternatives rather than docker engine. 
+
+### Useful docker commands:
+    sudo systemctl start docker
+    sudo systemctl stop docker
+    sudo systemctl disable docker
+    sudo systemctl enable docker
+    sudo systemctl restart docker
+    sudo systemctl status docker
