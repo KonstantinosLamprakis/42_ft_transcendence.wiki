@@ -92,3 +92,7 @@
   - you need to add "type": "module" at package.json to enable ESM
   - allows you to export, import modules easier than CommonJS
 - CommonJS: older module system used by Node.js by default before ESM was supported. Its not used anymore except for legacy code.
+
+### Fastify Middleware vs Hooks
+- Middleware in Fastify is a function that sits between the request and the route handler, commonly used for: Logging, Authentication, CORS etc. and traditionally was used by other frameworks in node e.g. ExpressJs
+- Instead better and more modern practice is to use hooks for that
