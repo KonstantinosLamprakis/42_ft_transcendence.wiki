@@ -86,3 +86,9 @@
     sudo systemctl enable docker
     sudo systemctl restart docker
     sudo systemctl status docker
+
+### CommonJS VS ESM
+- ESM (ECMAScript Modules): is the modern JavaScript module system, officially standardized in ES6 (2015)
+  - you need to add "type": "module" at package.json to enable ESM
+  - allows you to export, import modules easier than CommonJS
+- CommonJS: older module system used by Node.js by default before ESM was supported. Its not used anymore except for legacy code.
