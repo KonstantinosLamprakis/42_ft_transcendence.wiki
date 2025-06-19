@@ -96,3 +96,7 @@
 ### Fastify Middleware vs Hooks
 - Middleware in Fastify is a function that sits between the request and the route handler, commonly used for: Logging, Authentication, CORS etc. and traditionally was used by other frameworks in node e.g. ExpressJs
 - Instead better and more modern practice is to use hooks for that
+
+### Fastify websockets
+- A WebSocket in Fastify enables real-time, two-way communication between the client and server—unlike HTTP, which is request/response-based and one-directional per request.
+- Useful for real time applications, as its faster e.g. live chat, multi player games, google docs etc.
