@@ -100,3 +100,11 @@
 ### Fastify websockets
 - A WebSocket in Fastify enables real-time, two-way communication between the client and server—unlike HTTP, which is request/response-based and one-directional per request.
 - Useful for real time applications, as its faster e.g. live chat, multi player games, google docs etc.
+
+### npm vs nvm vs pnpm vs yarn vs node
+- node: it is a JavaScript runtime built on Chrome's V8 engine, allows you to run JavaScript code outside the browser
+- npm: a package manager that comes with Node.js. Slow, not so good
+- yarn: a package manager developed from facebook, a bit better
+- pnpm: a package manager, the best
+- nvm: a version manager for node
+- fnm: a vetsion manager for node, faster than nvm
