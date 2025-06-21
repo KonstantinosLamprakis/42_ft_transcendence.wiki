@@ -103,6 +103,7 @@
 
 ### npm vs nvm vs pnpm vs yarn vs node
 - node: it is a JavaScript runtime built on Chrome's V8 engine, allows you to run JavaScript code outside the browser
+- npx: a tool which can run packages from node without modifing package.json and without install them permanetely at node_modules. Especially usefull e.g. for npx wscat -c ws://localhost:3000 to test your server
 - npm: a package manager that comes with Node.js. Slow, not so good
 - yarn: a package manager developed from facebook, a bit better
 - pnpm: a package manager, the best
