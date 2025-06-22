@@ -1,7 +1,7 @@
 ## Project structure
 
     pong-tournament-root/
-    ├── backend/
+    ├── services/
     │   ├── auth-service/            # Auth microservice (Google OAuth + JWT + 2FA)
     │   ├── game-service/            # Game engine microservice (Pong logic, scoring)
     │   ├── chat-service/            # Real-time chat microservice (WebSocket support)
@@ -9,15 +9,6 @@
     │   ├── monitoring/              # Prometheus config + Grafana dashboards
     │   ├── logging/                 # ELK stack config (Docker + pipelines)
     │   └── common/                  # Shared code (utils, types, DB schema)
-    │
-    ├── frontend/
-    │   ├── public/                  # Static assets (icons, fonts)
-    │   ├── src/
-    │   │   ├── index.ts             # Main TS entrypoint
-    │   │   ├── app.ts               # SPA bootstrap + routing
-    │   │   ├── components/          # UI components (vanilla TS)
-    │   │   └── styles/              # Tailwind CSS config and styles
-    │   └── tailwind.config.js
     │
     ├── docker-compose.yml           # Orchestrate all microservices + ELK + Prometheus + Grafana
     └── README.md
@@ -116,3 +107,7 @@
   - each microservice has its own package.json. We don't use workspaces as this cause a lot of library not to be recognized properly from compiler
   - we avoid using common/types to share types between backend/frontend. Instead we will  have duplicate code. I don't really like this solution but keep in sync both backend / frontend through common/types service was a pain. Typescript doesn't allow you to import other .js files so basically enums can not be imported only types from .d.ts. In addition even if you solve this, then typescript complains that rootDir doesn't contain the file for the types. But its but practice just to put rootDir = repo root and also needs a lot of paths to be changed.
   - Its not possible for all micro-services to be perfectly in aligment. Some of them they might use commonJs while others ESM. Some of them run fastify 4 others 5. Some have tests, other nothing. This is still ok. Every microservice is independent, has an owner and only if the owner decides a change is needed and has the capacity to do so, then he does this change.
+
+### High-Coupling examples we need to think:
+- we need to duplicate twice all the types/enums we use in frontend both for backend endpoint and frontend client.
+- we have services names and ports both at docker-compose and at api-rest-gateway. We also have api-rest-gateway port in frontend as well.
