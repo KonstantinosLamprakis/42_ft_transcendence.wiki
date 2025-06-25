@@ -111,3 +111,9 @@
 ### High-Coupling examples we need to think:
 - we need to duplicate twice all the types/enums we use in frontend both for backend endpoint and frontend client.
 - we have services names and ports both at docker-compose and at api-rest-gateway. We also have api-rest-gateway port in frontend as well.
+
+### && vs & vs ;
+In scipts e.g. Makefile, package.json scripts etc. when you want to execute many commands you use one of these options as separator:
+- &: its a bit dangerous, it will start first command in background and run second command in parallel no matter the outcome of the first
+- &&: it runs the first command, and if succeed then it will run the second
+- ; : it runs the first command, and no matter if succeed or not, it will run the second
