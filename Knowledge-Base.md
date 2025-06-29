@@ -64,6 +64,11 @@
     * browsers enforce a Same-Origin Policy to protect users — meaning scripts on a web page can only make requests to the same domain, protocol, and port the page was loaded from
     * without CORS, a web page from https://example.com can’t normally request data from https://api.example2.com
     * CORS relaxes this restriction in a controlled way, allowing servers to specify who can access their resources
+* example: 
+  * User fetch frontend page from web-server microservice(you don't need CORS in this service as it is the very first one)
+  * Then user access all other microservices through server.com:3000 which leads to api-rest-gateway microservice. This is CORS(even on same hostname, you have different port) and should be implemented for api-rest-gateway.
+  * You don't need to implement any other CORS for the internal microservices as they are not exposed directly to the frontend and come through api-rest-gateway.
+  * You could completely avoid CORS even on api-rest-gateway by using a reverse proxy who maps e.g. server.com/api to server.com:3000
 
 ## Docker:
   * Docker deamon (also called docker engine): Is the core of docker, responsible to deal and deploy with all containers. Docker desktop is just a wrapper for it which offers also other things like GUI, cli client etc. The important thing is docker desktop(and alternatives e.g. colima) is runs docker engine out of the box, inside VM which is mandatory for MAC OS and Windows but not for linux.
