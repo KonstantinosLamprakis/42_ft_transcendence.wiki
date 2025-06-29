@@ -116,6 +116,7 @@
   - each microservice has its own package.json. We don't use workspaces as this cause a lot of library not to be recognized properly from compiler
   - we avoid using common/types to share types between backend/frontend. Instead we will  have duplicate code. I don't really like this solution but keep in sync both backend / frontend through common/types service was a pain. Typescript doesn't allow you to import other .js files so basically enums can not be imported only types from .d.ts. In addition even if you solve this, then typescript complains that rootDir doesn't contain the file for the types. But its but practice just to put rootDir = repo root and also needs a lot of paths to be changed.
   - Its not possible for all micro-services to be perfectly in aligment. Some of them they might use commonJs while others ESM. Some of them run fastify 4 others 5. Some have tests, other nothing. This is still ok. Every microservice is independent, has an owner and only if the owner decides a change is needed and has the capacity to do so, then he does this change.
+  - Currently in most services we have a single server.ts file which contains all the logic e.g. routes, logic, config, types. This is antipattern *but* as our team is small, project itself is also not big and our goal is fast development I would say it the proper way so far.
 
 ### High-Coupling examples we need to think:
 - we need to duplicate twice all the types/enums we use in frontend both for backend endpoint and frontend client.
