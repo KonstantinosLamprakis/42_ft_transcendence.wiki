@@ -128,8 +128,14 @@ In scipts e.g. Makefile, package.json scripts etc. when you want to execute many
 - &&: it runs the first command, and if succeed then it will run the second
 - ; : it runs the first command, and no matter if succeed or not, it will run the second
 
-### Security-wise decitions in our project:
+### Security-wise decisions in our project:
 - we use https and wss only for api-rest-gateway and web-server which are exposed to the external user while all other services comunicated through http(which is ok as this happen at internal Docker network and its safe). Also http is redirected automatically to https.
 - .env are not copies from Dockerfile but instead they are injected through docker-compose directly at the run-time environment for security reasons
 - certs are copied at Dockerfile. This is not the best, as if someone has access to the image, he also get access to certs but the other solution is to have a bind mount with the certs and this is forbitten. It still not a big security problem as none else should have access to the image. Also certs automatically generated through make file and Docker expects to find them in the relevant services(api-rest-gateway and web-server)
 - certs, .env are excluded from repo through .gitignore file
+
+### How does 2FA work?
+- Server creates a secret per user and give that back to user in plain text(also qr code etc). User will scan and insert this secret to any authendicator app.
+- Anytime the user will try to login, the server will prompt for an TOTP (time based OTP). The user should open the authenticator. The authenticator will generate an OTP based on time. The server will accept this OTP from user input and generate same OTP for this user. It will compare those 2 OTP and if they are the same then it will return a login token to the user. Basically the OTP isn't just generated from current timestamp but from a whole time window e.g. last 1 min.
+- The login token basically is just a payload(usually contain user id/username) encrypted with the server's key and send it to the user when he logins. So anytime user send something to the server, the server will decrypt token, get username/id from id and be sure that the user is the one who logged in before.
+- The big image is the in order to get your token now, you need both username/pass combination and the authendicator app.
