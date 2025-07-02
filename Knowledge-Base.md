@@ -133,6 +133,7 @@ In scipts e.g. Makefile, package.json scripts etc. when you want to execute many
 - .env are not copies from Dockerfile but instead they are injected through docker-compose directly at the run-time environment for security reasons
 - certs are copied at Dockerfile. This is not the best, as if someone has access to the image, he also get access to certs but the other solution is to have a bind mount with the certs and this is forbitten. It still not a big security problem as none else should have access to the image. Also certs automatically generated through make file and Docker expects to find them in the relevant services(api-rest-gateway and web-server)
 - certs, .env are excluded from repo through .gitignore file
+- we dont need to user Google Client Secret (only google client Id which can be public). Secret is only used if we want to make calls at Google Services on behalf of another person, not just authenticated him.
 
 ### How does 2FA work?
 - Server creates a secret per user and give that back to user in plain text(also qr code etc). User will scan and insert this secret to any authendicator app.
